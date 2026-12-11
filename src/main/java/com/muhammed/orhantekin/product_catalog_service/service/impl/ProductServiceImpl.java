@@ -70,6 +70,11 @@ public class ProductServiceImpl implements IProductService {
     @Transactional
     @Override
     public DtoProduct updateProduct(Long id, DtoProductIU dtoProductIU) {
+
+        if (id == null || id <= 0) {
+            throw new BaseException(new ErrorMessage(MessageType.INVALID_INPUT, "ID must be greater than 0 and cannot be null"));
+        }
+
         Product existingProduct = productRepository.findById(id)
                 .orElseThrow(() -> new BaseException(new ErrorMessage(MessageType.NO_RECORD_EXIST, "Product not found with ID: " + id)));
 
@@ -98,6 +103,9 @@ public class ProductServiceImpl implements IProductService {
     // Kategorilere göre Filtreleme
     @Override
     public List<DtoProduct> getProductsByCategory(String categoryName) {
+        if (categoryName == null || categoryName.trim().isEmpty()) {
+            throw new BaseException(new ErrorMessage(MessageType.INVALID_INPUT, "Category name must not be empty or null"));
+        }
 
         Category category = categoryRepository.findByName(categoryName)
                 .orElseThrow(() -> new BaseException(new ErrorMessage(MessageType.NO_RECORD_EXIST, "Category not found with name: " + categoryName)));

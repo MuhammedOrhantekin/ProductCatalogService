@@ -1,7 +1,6 @@
 package com.muhammed.orhantekin.product_catalog_service.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.muhammed.orhantekin.product_catalog_service.controller.impl.ProductControllerImpl;
 import com.muhammed.orhantekin.product_catalog_service.dto.DtoProduct;
 import com.muhammed.orhantekin.product_catalog_service.dto.DtoProductIU;
 import com.muhammed.orhantekin.product_catalog_service.exception.BaseException;

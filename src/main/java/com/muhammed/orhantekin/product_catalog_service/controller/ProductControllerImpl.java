@@ -1,6 +1,5 @@
-package com.muhammed.orhantekin.product_catalog_service.controller.impl;
+package com.muhammed.orhantekin.product_catalog_service.controller;
 
-import com.muhammed.orhantekin.product_catalog_service.controller.IProductController;
 import com.muhammed.orhantekin.product_catalog_service.dto.DtoProduct;
 import com.muhammed.orhantekin.product_catalog_service.dto.DtoProductIU;
 

@@ -22,7 +22,7 @@ import org.springframework.context.annotation.Configuration;
         """,
                 contact = @Contact(
                         name = "Muhammed Orhantekin",
-                        url = "https://github.com/MuhammedOrhantekin"
+                        url = "https://github.com/MuhammedOrhantekin/ProductCatalogService"
                 )
         )
 
