@@ -1,34 +1,34 @@
-# Ürün kataloğu REST API servisi
+# Product Catalog Service
 
-Ürünleri ve kategorilerini yöneten, API'yi kullanacak geliştiriciler için hazırlanmış bir servistir.
+Ürünleri ve kategorilerini yöneten, API'yi kullanacak geliştiriciler için hazırlanmış bir REST servisidir.
 
-## Genel bakış
-- Servis ürünleri ve kategorilerini bir ilişkisel veritabanında saklar.
+## 📖 Genel bakış
+- Servis ürünleri ve kategorilerini MySQL veritabanında saklar.
 - Ürün ekleme, listeleme, kimliğe göre getirme, güncelleme ve silme işlemlerini sunar.
 - Ürünleri kategori adına göre süzer.
 - Giriş verilerini doğrular ve hataları tek biçimli JSON yanıtla döndürür.
-- API'yi tarayıcıdan denemek için etkileşimli bir dokümantasyon sayfası sunar.
+- API'yi tarayıcıdan denemek için etkileşimli bir dokümantasyon sayfası (Swagger UI) sunar.
 
-## İçindekiler
-- [Gereksinimler](#gereksinimler)
-- [Kurulum](#kurulum)
-- [Çalıştırma](#çalıştırma)
-- [Yapılandırma](#yapılandırma)
-- [Test](#test)
-- [Proje yapısı](#proje-yapısı)
+## 📑 İçindekiler
+- [Gereksinimler](#-gereksinimler)
+- [Kurulum](#-kurulum)
+- [Çalıştırma](#-çalıştırma)
+- [Yapılandırma](#-yapılandırma)
+- [Test](#-test)
+- [Proje yapısı](#-proje-yapısı)
 
-## Gereksinimler
+## 🧰 Gereksinimler
 - Elle çalıştırma için: JDK 17 ve MySQL (varsayılan adres `localhost:3306`).
 - Maven kurmak gerekmez; depodaki `mvnw` (Windows'ta `mvnw.cmd`) kullanılır.
 - Testler için: JDK 17. `ProductCatalogServiceApplicationTests` uygulama bağlamını açtığı için MySQL de çalışıyor olmalıdır.
 
-## Kurulum
+## 📦 Kurulum
 ```sh
 git clone https://github.com/MuhammedOrhantekin/ProductCatalogService.git
 cd ProductCatalogService
 ```
 
-## Çalıştırma
+## 🚀 Çalıştırma
 ### Elle, parça parça
 1. **Veritabanı** (bir kez): MySQL'de servisin kullanacağı boş veritabanını oluşturur.
 ```sql
@@ -46,7 +46,7 @@ spring.datasource.password=<parola>
 - Servis `http://localhost:8080/api` adresinde çalışır.
 - API dokümantasyon sayfası `http://localhost:8080/api/swagger-ui/index.html` adresindedir.
 
-## Yapılandırma
+## ⚙️ Yapılandırma
 - `spring.datasource.url`: Veritabanı bağlantı adresi. Varsayılan `jdbc:mysql://localhost:3306/product_catalog`.
 - `spring.datasource.username` ve `spring.datasource.password`: Veritabanı hesabı. Dosyada kayıtlı değerleri kendi hesabınla değiştir.
 - `server.servlet.context-path`: Tüm adreslerin ön eki. Varsayılan `/api`.
@@ -55,12 +55,12 @@ spring.datasource.password=<parola>
 
 Ayarların hepsi `src/main/resources/application.properties` dosyasındadır.
 
-## Test
+## 🧪 Test
 ```sh
 ./mvnw test
 ```
 
-## Proje yapısı
+## 🗂️ Proje yapısı
 - `src/main/java/.../controller/`: HTTP adreslerini sunan katman.
 - `src/main/java/.../service/`: İş kurallarını yürüten katman.
 - `src/main/java/.../repository/`: Veritabanı erişim katmanı.
@@ -69,4 +69,5 @@ Ayarların hepsi `src/main/resources/application.properties` dosyasındadır.
 - `src/main/java/.../mapper/`: Varlık ile veri nesnesi dönüştürücüsü.
 - `src/main/java/.../handler/` ve `exception/`: Ortak hata yanıtı ve hata türleri.
 - `src/main/java/.../config/`: API dokümantasyon bilgileri.
+- `src/main/java/.../util/`: Testlerde kullanılan örnek veri üreticisi.
 - `src/test/`: Servis ve controller testleri.
